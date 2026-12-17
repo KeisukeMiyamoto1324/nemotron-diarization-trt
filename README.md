@@ -49,15 +49,17 @@ diarizer = Diarizer.from_pretrained(precision="nvfp4")
 
 ## Benchmarks
 
-Measured on an RTX 5080. Offline throughput uses batch size 8. Streaming latency measures processing after a 1.04 s input buffer is ready. DER uses three full AMI SDM test recordings with overlapping speech included.
+Measured on an RTX 5080 using all 16 AMI SDM test meetings, the 30.4 s input buffer, forced-aligned references, zero collar, and overlap included.
 
-| Backend | Audio seconds per second | Streaming p95 | DER |
-| --- | ---: | ---: | ---: |
-| Transformers CUDA FP32 | 1,151 | 12.88 ms | 27.90% |
-| TensorRT FP16 | 13,909 | 3.17 ms | 27.93% |
-| TensorRT NVFP4 | 18,503 | 3.12 ms | 28.28% |
+| Backend | DER |
+| --- | ---: |
+| Nemotron 3 NeMo BF16 | 11.13% |
+| Nemotron 3 Transformers FP32 | 11.35% |
+| Nemotron 3 TensorRT FP16 | 11.40% |
+| Nemotron 3 TensorRT NVFP4 | 12.75% |
+| Streaming Sortformer v2.1 NeMo BF16 | 19.56% |
 
-See [examples](examples/), [benchmark tooling](benchmarks/), and [raw results](benchmarks/rtx5080.csv).
+See the [benchmark instructions](benchmarks/README.md) to reproduce the comparison.
 
 ## License
 

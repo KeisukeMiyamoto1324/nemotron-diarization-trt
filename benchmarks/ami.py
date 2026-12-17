@@ -7,10 +7,18 @@ import pyarrow.parquet as pq
 import soundfile as sf
 from huggingface_hub import hf_hub_download
 
+AMI_REVISION = "8cdaae2eaf968f3b000b6eb1204ab9b8db006ed0"
+
+
+def extract_test(output: Path) -> Path:
+    for shard in range(3):
+        extract("test", shard, output, limit=16)
+    return output
+
 
 def extract(split: str, shard: int, output: Path, limit: int) -> list[str]:
     filename = f"sdm/{split}-{shard:05}-of-00003.parquet"
-    source = hf_hub_download("diarizers-community/ami", filename, repo_type="dataset")
+    source = hf_hub_download("diarizers-community/ami", filename, repo_type="dataset", revision=AMI_REVISION)
     return unpack(Path(source), output, limit)
 
 

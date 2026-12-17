@@ -25,7 +25,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff", "pyright", "build"]
-benchmark = ["transformers>=5.27,<5.28", "pyannote.metrics>=4", "nvidia-ml-py", "pyarrow"]
+benchmark = ["transformers>=5.27,<5.28", "pyarrow"]
 
 [tool.hatch.metadata]
 allow-direct-references = true
