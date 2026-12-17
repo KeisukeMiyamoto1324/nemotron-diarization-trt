@@ -1,0 +1,12 @@
+The CUDA feature extraction and speaker-cache implementations follow and adapt
+the corresponding algorithms from Hugging Face Transformers 5.27.1.
+
+Copyright 2026 The HuggingFace Inc. team. All rights reserved.
+Licensed under the Apache License, Version 2.0 (see LICENSE-APACHE).
+
+The TensorRT wrapper and NVFP4 implementation were adapted from
+https://github.com/KeisukeMiyamoto1324/cohere-transcribe-trt (see LICENSE).
+
+The bundled NVFP4 calibration lists activation ranges from the AMI Meeting
+Corpus SDM validation split distributed by diarizers-community/ami. The
+calibration contains no audio recordings.

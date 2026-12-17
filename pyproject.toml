@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nemotron-diarization-trt"
+version = "0.1.0"
+description = "CUDA speaker diarization with NVIDIA Nemotron 3 and TensorRT"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = "MIT AND Apache-2.0"
+license-files = ["LICENSE", "LICENSE-APACHE", "NOTICE"]
+dependencies = [
+  "torch>=2.11,<2.12",
+  "tensorrt-cu12==11.5.0.63",
+  "numpy>=2",
+  "safetensors>=0.5",
+  "huggingface-hub>=2.4,<3",
+  "filelock>=3.18",
+  "soundfile>=0.13",
+  "scipy>=1.15",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff", "pyright", "build"]
+benchmark = ["transformers>=5.27,<5.28", "pyannote.metrics>=4", "nvidia-ml-py", "pyarrow"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nemotron_diarization"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/examples", "/benchmarks", "/README.md", "/LICENSE", "/LICENSE-APACHE", "/NOTICE", "/pyproject.toml", "/setup.sh"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+markers = ["cuda: requires CUDA and may require local model weights"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 132
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "W"]
