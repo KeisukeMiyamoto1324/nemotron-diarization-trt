@@ -29,7 +29,7 @@ benchmark = ["transformers>=5.27,<5.28", "pyannote.metrics>=4", "nvidia-ml-py", 
 packages = ["src/nemotron_diarization"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/src", "/tests", "/examples", "/benchmarks", "/README.md", "/LICENSE", "/LICENSE-APACHE", "/NOTICE", "/pyproject.toml", "/setup.sh"]
+include = ["/src", "/tests", "/examples", "/benchmarks", "/README.md", "/LICENSE", "/LICENSE-APACHE", "/NOTICE", "/pyproject.toml", "/requirements.txt", "/setup.sh"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src", "."]
