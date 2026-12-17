@@ -51,13 +51,15 @@ diarizer = Diarizer.from_pretrained(precision="nvfp4")
 
 Measured on an RTX 5080 using all 16 AMI SDM test meetings, the 30.4 s input buffer, forced-aligned references, zero collar, and overlap included.
 
-| Backend | DER |
-| --- | ---: |
-| Nemotron 3 NeMo BF16 | 11.13% |
-| Nemotron 3 Transformers FP32 | 11.35% |
-| Nemotron 3 TensorRT FP16 | 11.40% |
-| Nemotron 3 TensorRT NVFP4 | 12.75% |
-| Streaming Sortformer v2.1 NeMo BF16 | 19.56% |
+| Backend | DER | Real-time speedup (batch size 16) |
+| --- | ---: | ---: |
+| Nemotron 3 NeMo BF16 | 11.13% | 5,387× |
+| Nemotron 3 Transformers FP32 | 11.35% | 806× |
+| Nemotron 3 TensorRT FP16 | 11.40% | 12,774× |
+| Nemotron 3 TensorRT NVFP4 | 12.75% | 17,194× |
+| Streaming Sortformer v2.1 NeMo BF16 | 19.56% | 1,851× |
+
+Speedup is the total duration of the 16 recordings (9.06 hours) divided by the median of three timed runs after two warm-ups. Timing starts with decoded PCM and ends when all speaker segments are available. Model loading and engine building happen before timing.
 
 See the [benchmark instructions](benchmarks/README.md) to reproduce the comparison.
 
