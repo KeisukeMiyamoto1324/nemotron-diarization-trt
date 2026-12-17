@@ -11,7 +11,9 @@ requires-python = ">=3.11,<3.14"
 license = "MIT AND Apache-2.0"
 license-files = ["LICENSE", "LICENSE-APACHE", "NOTICE"]
 dependencies = [
-  "torch>=2.11,<2.12",
+  "torch @ https://download-r2.pytorch.org/whl/cu129/torch-2.11.0%2Bcu129-cp311-cp311-manylinux_2_28_x86_64.whl ; python_version == '3.11'",
+  "torch @ https://download-r2.pytorch.org/whl/cu129/torch-2.11.0%2Bcu129-cp312-cp312-manylinux_2_28_x86_64.whl ; python_version == '3.12'",
+  "torch @ https://download-r2.pytorch.org/whl/cu129/torch-2.11.0%2Bcu129-cp313-cp313-manylinux_2_28_x86_64.whl ; python_version == '3.13'",
   "tensorrt-cu12==11.5.0.63",
   "numpy>=2",
   "safetensors>=0.5",
@@ -24,6 +26,9 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff", "pyright", "build"]
 benchmark = ["transformers>=5.27,<5.28", "pyannote.metrics>=4", "nvidia-ml-py", "pyarrow"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/nemotron_diarization"]

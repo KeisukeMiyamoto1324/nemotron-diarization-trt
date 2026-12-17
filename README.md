@@ -4,11 +4,10 @@ Run [NVIDIA Nemotron 3 Diarization](https://huggingface.co/nvidia/Nemotron-3-Dia
 
 ## Installation
 
-Requires Linux x86-64, Python 3.11–3.13, and an NVIDIA driver compatible with CUDA 12.9. Install from the repository root.
+Requires Linux x86-64 (glibc 2.28 or later), CPython 3.11–3.13, Git, and an NVIDIA driver compatible with CUDA 12.9.
 
 ```bash
-python -m pip install 'torch==2.11.0+cu129' --extra-index-url https://download.pytorch.org/whl/cu129
-python -m pip install .
+python -m pip install "nemotron-diarization-trt @ git+https://github.com/KeisukeMiyamoto1324/nemotron-diarization-trt.git"
 ```
 
 On first use, the library downloads the model from Hugging Face and builds a TensorRT engine for your GPU. Set `NEMOTRON_TRT_CACHE` to change the engine cache directory.
