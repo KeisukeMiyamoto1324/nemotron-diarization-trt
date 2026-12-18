@@ -99,16 +99,20 @@ class Diarizer:
     def _state(self, *, streaming: bool) -> SpeakerState:
         return SpeakerState(self.checkpoint.config, self._silence, streaming=streaming)
 
-    def diarize(self, audio: AudioInput, *, threshold: float = 0.5) -> list[SpeakerSegment]:
-        return self.diarize_batch([audio], threshold=threshold)[0]
+    def diarize(self, audio: AudioInput, *, sample_rate: int | None = None, threshold: float = 0.5) -> list[SpeakerSegment]:
+        return self.diarize_batch([audio], sample_rate=sample_rate, threshold=threshold)[0]
 
-    def diarize_batch(self, audios: Sequence[AudioInput], *, threshold: float = 0.5) -> list[list[SpeakerSegment]]:
+    def diarize_batch(
+        self, audios: Sequence[AudioInput], *, sample_rate: int | None = None, threshold: float = 0.5
+    ) -> list[list[SpeakerSegment]]:
         if not math.isfinite(threshold) or not 0 <= threshold <= 1:
             raise ValueError("threshold must be between zero and one")
-        return [to_segments(frames.probabilities, threshold) for frames in self.predict_frames_batch(audios)]
+        return [
+            to_segments(frames.probabilities, threshold) for frames in self.predict_frames_batch(audios, sample_rate=sample_rate)
+        ]
 
-    def predict_frames_batch(self, audios: Sequence[AudioInput]) -> list[DiarizationFrames]:
-        waves = [read_audio(audio) for audio in audios]
+    def predict_frames_batch(self, audios: Sequence[AudioInput], *, sample_rate: int | None = None) -> list[DiarizationFrames]:
+        waves = [read_audio(audio, sample_rate=sample_rate) for audio in audios]
         output = [DiarizationFrames(0, np.empty((0, 8), dtype=np.float32)) for _ in waves]
         config = self.checkpoint.config
         chunk, right = config["chunk_length"], config["chunk_right_context"]

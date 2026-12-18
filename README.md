@@ -25,7 +25,17 @@ for segment in diarizer.diarize("meeting.wav"):
 results = diarizer.diarize_batch(["meeting-a.wav", "meeting-b.wav"])
 ```
 
-Segment times are in seconds. Batch results follow the input order. Pass `PCM(samples, sample_rate)` in place of a file path to use an in-memory floating-point waveform.
+Segment times are in seconds. Batch results follow the input order.
+
+## Use in-memory audio
+
+```python
+segments = diarizer.diarize(waveform, sample_rate=48000)
+results = diarizer.diarize_batch([waveform, "meeting.wav"], sample_rate=48000)
+frames = diarizer.predict_frames_batch([waveform], sample_rate=48000)
+```
+
+Pass normalized floating-point or `int16` PCM arrays with shape `(samples,)` or `(samples, channels)`. The library averages channels and resamples to 16 kHz as needed. In a batch, `sample_rate` applies to bare arrays. Wrap arrays in `PCM(samples, sample_rate)` to specify a separate rate for each recording.
 
 ## Streaming
 

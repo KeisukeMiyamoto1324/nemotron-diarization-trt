@@ -1,5 +1,9 @@
+from pathlib import Path
+from unittest.mock import patch
+
 import numpy as np
 import pytest
+import soundfile as sf
 
 from nemotron_diarization import PCM, SpeakerSegment
 from nemotron_diarization.audio.input import read_audio
@@ -15,6 +19,19 @@ def test_downmix_and_resample() -> None:
 def test_nonfinite_audio_is_rejected() -> None:
     with pytest.raises(ValueError, match="non-finite"):
         read_audio(PCM(np.array([float("nan")], dtype=np.float32)))
+
+
+def test_array_matches_file_without_decoding(tmp_path: Path) -> None:
+    samples = (np.sin(np.arange(2400) * 0.1) * 16000).astype(np.int16)
+    stereo = np.stack((samples, samples // 2), axis=1)
+    path = tmp_path / "speech.wav"
+    sf.write(path, stereo, 24000, subtype="PCM_16")
+    expected = read_audio(path)
+    with patch.object(sf, "read", side_effect=AssertionError("Unexpected file decoding")):
+        np.testing.assert_array_equal(read_audio(stereo, sample_rate=24000), expected)
+        np.testing.assert_array_equal(read_audio(PCM(stereo, 24000)), expected)
+        with pytest.raises(ValueError, match="sample_rate"):
+            read_audio(stereo)
 
 
 def test_overlapping_speakers_and_final_boundary() -> None:

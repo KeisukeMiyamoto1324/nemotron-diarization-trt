@@ -3,6 +3,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+import soundfile as sf
 import torch
 
 from nemotron_diarization import PCM, Diarizer
@@ -78,6 +79,17 @@ def test_batch_length_and_order(diarizer: Diarizer) -> None:
     for item, frames in zip(inputs, result, strict=True):
         separate = diarizer.predict_frames_batch([item])[0]
         np.testing.assert_allclose(frames.probabilities, separate.probabilities, atol=0.007, rtol=0)
+
+
+def test_array_and_file_diarization_match(diarizer: Diarizer, tmp_path: Path) -> None:
+    audio = wave()[: 3 * 16000]
+    path = tmp_path / "speech.wav"
+    sf.write(path, audio, 16000, subtype="FLOAT")
+    frames = diarizer.predict_frames_batch([path, audio], sample_rate=16000)
+    np.testing.assert_allclose(frames[0].probabilities, frames[1].probabilities, atol=0.007, rtol=0)
+    expected = diarizer.diarize(path)
+    assert diarizer.diarize(audio, sample_rate=16000) == expected
+    assert diarizer.diarize_batch([path, audio], sample_rate=16000) == [expected, expected]
 
 
 def test_stream_push_partitions_and_flush(diarizer: Diarizer) -> None:
